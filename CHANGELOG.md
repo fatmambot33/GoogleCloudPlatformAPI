@@ -43,6 +43,14 @@ All notable changes to this project are documented in this file.
 - Schema pin verification now runs before schema parsing or evaluation so a
   drifted invalid schema produces a deterministic contract error.
 
+## 3.0.1
+
+### Fixed
+
+- Restore pandas 2 compatibility on Python 3.11 and newer while retaining
+  pandas 3 support. Require pandas 2.3.3 or newer on Python 3.14.
+- Run CI and installed-wheel smoke tests against both pandas major versions.
+
 ## 2.8.1 - 2026-08-06
 
 ### Changed
