@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "GoogleCloudPlatformAPI"
-version = "3.0.0"
+version = "3.0.1"
 readme = "README.md"
 requires-python = ">=3.10"
 classifiers = [
@@ -17,7 +17,8 @@ classifiers = [
 ]
 dependencies = [
     "pandas>=2.2.3,<3.0; python_version < '3.11'",
-    "pandas>=3.0,<4.0; python_version >= '3.11'",
+    "pandas>=2.2.3,<4.0; python_version >= '3.11' and python_version < '3.14'",
+    "pandas>=2.3.3,<4.0; python_version >= '3.14'",
     "google-api-python-client>=2.150,<3.0",
     "google-cloud-bigquery[pandas]>=3.30,<4.0",
     "google-cloud-storage>=3.0,<4.0",

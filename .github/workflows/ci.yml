@@ -17,6 +17,10 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        pandas-major: ["2", "3"]
+        exclude:
+          - python-version: "3.10"
+            pandas-major: "3"
 
     steps:
       - uses: actions/checkout@v5
@@ -30,7 +34,8 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install ".[dev]"
+          python -m pip install "pandas==${{ matrix.pandas-major }}.*" ".[dev]"
+          python -m pip check
 
       - name: Check documentation style
         run: pydocstyle GoogleCloudPlatformAPI
@@ -76,6 +81,10 @@ jobs:
 
   package:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pandas-major: ["2", "3"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -92,7 +101,8 @@ jobs:
         run: |
           python -m venv .venv-wheel
           .venv-wheel/bin/python -m pip install --upgrade pip
-          .venv-wheel/bin/python -m pip install dist/*.whl
+          .venv-wheel/bin/python -m pip install "pandas==${{ matrix.pandas-major }}.*" dist/*.whl
+          .venv-wheel/bin/python -m pip check
       - name: Smoke test installed package and MCP entry point
         run: |
           printf '%s\n' \
