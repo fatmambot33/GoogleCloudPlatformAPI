@@ -43,6 +43,15 @@ All notable changes to this project are documented in this file.
 - Schema pin verification now runs before schema parsing or evaluation so a
   drifted invalid schema produces a deterministic contract error.
 
+## 3.0.2
+
+### Fixed
+
+- Load the optional Google Ad Manager OAuth client only when GAM credentials
+  are requested, so BigQuery and other core services work without `googleads`.
+- Verify core service imports against a clean installed wheel without the GAM
+  extra for both supported pandas major versions.
+
 ## 3.0.1
 
 ### Fixed
