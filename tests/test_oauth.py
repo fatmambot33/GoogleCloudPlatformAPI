@@ -46,14 +46,14 @@ def test_gcp_credentials_without_env():
 
 @patch.dict(os.environ, {"GOOGLE_APPLICATION_CREDENTIALS": "dummy.json"})
 def test_get_service_account_client_with_env():
-    with patch("GoogleCloudPlatformAPI.Oauth.oauth2") as mock_oauth2:
+    with patch("googleads.oauth2") as mock_oauth2:
         cc = oauth_mod.ClientCredentials()
         _ = cc.get_service_account_client
         mock_oauth2.GoogleServiceAccountClient.assert_called_once()
 
 
 def test_get_service_account_client_without_env():
-    with patch("GoogleCloudPlatformAPI.Oauth.oauth2") as mock_oauth2:
+    with patch("googleads.oauth2") as mock_oauth2:
         # Ensure env var not set for this test
         os.environ.pop("GOOGLE_APPLICATION_CREDENTIALS", None)
         cc = oauth_mod.ClientCredentials()

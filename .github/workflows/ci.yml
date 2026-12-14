@@ -103,6 +103,22 @@ jobs:
           .venv-wheel/bin/python -m pip install --upgrade pip
           .venv-wheel/bin/python -m pip install "pandas==${{ matrix.pandas-major }}.*" dist/*.whl
           .venv-wheel/bin/python -m pip check
+      - name: Verify installed core services without GAM
+        run: |
+          .venv-wheel/bin/python -I - <<'PY'
+          import importlib.util
+          import sys
+
+          assert importlib.util.find_spec("googleads") is None
+          from GoogleCloudPlatformAPI import (
+              Analytics, BigQuery, CloudStorage, ClientCredentials, ServiceAccount,
+          )
+          from GoogleCloudPlatformAPI.BigQuery import BigQuery as DirectBigQuery
+
+          assert BigQuery is DirectBigQuery
+          assert "googleads" not in sys.modules
+          assert "GoogleCloudPlatformAPI.AdManager" not in sys.modules
+          PY
       - name: Smoke test installed package and MCP entry point
         run: |
           printf '%s\n' \

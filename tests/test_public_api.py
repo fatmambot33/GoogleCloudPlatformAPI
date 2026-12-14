@@ -71,3 +71,27 @@ def test_package_export_remains_a_class_after_direct_module_import() -> None:
     )
 
     assert result.returncode == 0, result.stderr
+
+
+def test_core_imports_work_without_googleads() -> None:
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            (
+                "import sys; "
+                "sys.modules['googleads'] = None; "
+                "from GoogleCloudPlatformAPI import "
+                "Analytics, BigQuery, CloudStorage, ClientCredentials, ServiceAccount; "
+                "from GoogleCloudPlatformAPI.BigQuery import BigQuery as DirectBigQuery; "
+                "assert BigQuery is DirectBigQuery; "
+                "assert 'GoogleCloudPlatformAPI.AdManager' not in sys.modules; "
+                "assert 'googleads.oauth2' not in sys.modules"
+            ),
+        ],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 0, result.stderr

@@ -4,6 +4,8 @@ import importlib
 from contextlib import ExitStack
 from unittest.mock import MagicMock, patch
 
+from googleads import oauth2
+
 oauthmod = importlib.import_module("GoogleCloudPlatformAPI.Oauth")
 
 
@@ -46,11 +48,11 @@ def test_client_credentials_builds_ads_service_account_client(monkeypatch):
 
     with ExitStack() as stack:
         get_scope = stack.enter_context(
-            patch.object(oauthmod.oauth2, "GetAPIScope", return_value="scope")
+            patch.object(oauth2, "GetAPIScope", return_value="scope")
         )
         service_client = stack.enter_context(
             patch.object(
-                oauthmod.oauth2,
+                oauth2,
                 "GoogleServiceAccountClient",
                 return_value=client,
             )
@@ -70,10 +72,10 @@ def test_client_credentials_builds_ads_user_client(monkeypatch):
 
     with ExitStack() as stack:
         stack.enter_context(
-            patch.object(oauthmod.oauth2, "GetAPIScope", return_value="scope")
+            patch.object(oauth2, "GetAPIScope", return_value="scope")
         )
         user_client = stack.enter_context(
-            patch.object(oauthmod.oauth2, "GoogleOAuth2Client", return_value=client)
+            patch.object(oauth2, "GoogleOAuth2Client", return_value=client)
         )
         result = oauthmod.ClientCredentials().get_service_account_client
 
@@ -125,11 +127,11 @@ def test_service_account_helpers_use_environment_defaults(monkeypatch):
             )
         )
         get_scope = stack.enter_context(
-            patch.object(oauthmod.oauth2, "GetAPIScope", return_value="scope")
+            patch.object(oauth2, "GetAPIScope", return_value="scope")
         )
         service_client = stack.enter_context(
             patch.object(
-                oauthmod.oauth2,
+                oauth2,
                 "GoogleServiceAccountClient",
                 return_value=ads_client,
             )
