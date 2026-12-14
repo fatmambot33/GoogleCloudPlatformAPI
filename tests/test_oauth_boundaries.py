@@ -71,9 +71,7 @@ def test_client_credentials_builds_ads_user_client(monkeypatch):
     client = MagicMock()
 
     with ExitStack() as stack:
-        stack.enter_context(
-            patch.object(oauth2, "GetAPIScope", return_value="scope")
-        )
+        stack.enter_context(patch.object(oauth2, "GetAPIScope", return_value="scope"))
         user_client = stack.enter_context(
             patch.object(oauth2, "GoogleOAuth2Client", return_value=client)
         )
